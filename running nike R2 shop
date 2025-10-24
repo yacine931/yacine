@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>R2 Shop - Nike Running Luxe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            color: #fff;
+        }
+
+        header {
+            background: rgba(0, 0, 0, 0.95);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #39ff14;
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            background: linear-gradient(90deg, #fff, #39ff14);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 3px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #39ff14;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #0a0a0a 100%);
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .hero .highlight {
+            color: #39ff14;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #aaa;
+            margin-bottom: 40px;
+        }
+
+        .promo-banner {
+            background: linear-gradient(90deg, #39ff14, #2dd40a);
+            color: #000;
+            text-align: center;
+            padding: 15px;
+            font-weight: bold;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            padding: 60px 50px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: linear-gradient(145deg, #1a1a1a, #0f0f0f);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #2a2a2a;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(57, 255, 20, 0.3);
+            border-color: #39ff14;
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #39ff14;
+            color: #000;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            z-index: 10;
+        }
+
+        .badge.new {
+            background: #ff3939;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 320px;
+            background: #2a2a2a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-image::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(57, 255, 20, 0.1), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .product-info {
+            padding: 30px;
+        }
+
+        .product-title {
+            font-size: 22px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .product-tech {
+            color: #39ff14;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .product-description {
+            color: #aaa;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .product-price {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #39ff14;
+        }
+
+        .old-price {
+            color: #666;
+            text-decoration: line-through;
+            font-size: 18px;
+            margin-left: 10px;
+        }
+
+        .buy-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(90deg, #39ff14, #2dd40a);
+            border: none;
+            color: #000;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .buy-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(57, 255, 20, 0.5);
+        }
+
+        .features {
+            display: flex;
+            justify-content: space-around;
+            padding: 60px 50px;
+            background: rgba(57, 255, 20, 0.05);
+            border-top: 1px solid #2a2a2a;
+            border-bottom: 1px solid #2a2a2a;
+            flex-wrap: wrap;
+        }
+
+        .feature {
+            text-align: center;
+            max-width: 250px;
+            margin: 20px;
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .feature h3 {
+            margin-bottom: 10px;
+            color: #39ff14;
+        }
+
+        .feature p {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: #0a0a0a;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 42px;
+            margin: 60px 0 40px 0;
+            color: #39ff14;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+            header {
+                padding: 15px 20px;
+            }
+            .products {
+                padding: 40px 20px;
+                grid-template-columns: 1fr;
+            }
+            .section-title {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="promo-banner">
+        ⚡ LIVRAISON GRATUITE DÈS 150€ • RETOURS SOUS 30 JOURS ⚡
+    </div>
+
+    <header>
+        <div class="logo">R2 SHOP</div>
+        <nav>
+            <a href="#ensembles">Ensembles</a>
+            <a href="#collection">Collection</a>
+            <a href="#accessoires">Accessoires</a>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <h1>NIKE <span class="highlight">RUNNING PREMIUM</span></h1>
+        <p>Performance ultime. Style incomparable. Technologie de pointe.</p>
+    </div>
+
+    <div class="features">
+        <div class="feature">
+            <div class="feature-icon">🔥</div>
+            <h3>Therma-FIT ADV</h3>
+            <p>Régulation thermique avancée pour des performances optimales</p>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">💨</div>
+            <h3>Respirabilité</h3>
+            <p>Tissus techniques évacuant l'humidité instantanément</p>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">⚡</div>
+            <h3>Design Premium</h3>
+            <p>Coupe ajustée et finitions haut de gamme</p>
+        </div>
+    </div>
+
+    <h2 class="section-title" id="ensembles">🎯 Ensembles Complets</h2>
+    <div class="products">
+        <div class="product-card">
+            <div class="product-image">
+                <div class="badge new">Nouveau</div>
+                <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600&h=600&fit=crop" alt="Ensemble Division Elite">
+            </div>
+            <div class="product-info">
+                <h2 class="product-title">Ensemble Division Elite Complet</h2>
+                <p class="product-tech">Therma-FIT ADV • Noir Premium • Pack 3 Pièces</p>
+                <p class="product-description">Sweat à capuche + Pantalon + T-shirt technique. L'ensemble parfait pour vos entraînements intensifs.</p>
+                <div class="product-price">299,99 € <span class="old-price">349,99 €</span></div>
+                <button class="buy-btn">Ajouter au panier</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <div class="badge">-20%</div>
+                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&h=600&fit=crop" alt="Pack Division Winter">
+            </div>
+            <div class="product-info">
+                <h2 class="product-title">Pack Division Winter Pro</h2>
+                <p class="product-tech">Therma-FIT • Noir & Vert • Hiver 2025</p>
+                <p class="product-description">Veste coupe-vent + Legging thermique + Gants. Protection maximale contre le froid.</p>
+                <div class="product-price">259,99 € <span class="old-price">324,99 €</span></div>
+                <button class="buy-btn">Ajouter au panier</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <div class="badge new">Nouveau</div>
+                <img src="https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?w=600&h=600&fit=crop" alt="Ensemble Division Street">
+            </div>
+            <div class="product-info">
+                <h2 class="product-title">Ensemble Division Street Style</h2>
+                <p class="product-tech">Tech Fleece • Noir Mat • Collection Urbaine</p>
+                <p class="product-description">Sweat zippé + Jogger Tech Fleece. Confort premium pour la ville et le sport.</p>
+                <div class="product-price">279,99 €</div>
+                <button class="buy-btn">Ajouter au panier</button>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="section-title" id="collection">👕 Collection Division</h2>
+    <div class="products">
+        <div class="product-card">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600&h=600&fit=crop" alt="Nike Division Hoodie">
+            </div>
+            <div class="product-info">
+                <h2 class="product-title">Nike Division Therma-FIT Hoodie</h2>
+                <p class="product-tech">Therma-FIT ADV • Noir Premium</p>
+                <p class="product-description">Sweat à capuche ultra-technique avec isolation thermique avancée. Parfait pour vos sessions de running par temps frais.</p>
+                <div class="product-price">149,99 €</div>
+                <button class="buy-btn">Ajouter au panier</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <div class="badge">Top Vente</div>
+                <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&h=600&fit=crop" alt="Nike Running Jacket">
+            </div>
+            <div class="product-info">
+                <h2 class="product-title">Nike Division Runner Jacket</h2>
+                <p class="product-tech">Therma-FIT ADV • Noir & Vert Fluo</p>
+                <p class="product-description">Veste technique avec détails réfléchissants verts. Coupe-vent et respirante pour une protection optimale.</p>
+                <div class="product-price">189,99 €</div>
+                <button class="buy-btn">Ajouter au panier</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?w=600&h=600&fit=crop" alt="Nike Running Pants">
+            </div>
+            <div class="product-info">
+                <h2 class="product-title">Nike Division Running Pants</h2>
+                <p class="product-tech">Therma-FIT • Noir Mat</p>
+                <p class="product-description">Pantalon de running avec poches zippées et ajustement parfait. Technologie anti-transpiration intégrée.</p>
+                <div class="product-price">119,99 €</div>
+                <button class="buy-btn">Ajouter au panier</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&h=600&fit=crop" alt="Nike Running Shirt">
+            </div>
+            <div class="product-info">
+                <h2 class="product-title">Nike Elite Running Tee</h2>
+                <p class="product-tech">Dri-FIT ADV • Noir & Accents Verts</p>
+                <p class="product-description">T-shirt technique léger avec zones de ventilation ciblées. Conçu pour les athlètes exigeants.</p>
+                <div class="product-price">79,99 €</div>
+                <button class="buy-btn">Ajouter au panier</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <div class="badge new">Nouveau</div>
+                <img src="https://images.unsplash.com/photo-1578932750294-f5075e85f44a?w=600&h=600&fit=crop" alt="Nike Tech Fleece">
+            </div>
+            <div class="product-info">
+                <h2 class="product-title">Nike Tech Fleece Division</h2>
+                <p class="product-tech">Tech Fleece • Noir Premium</p>
+                <p class="product-description">Sweat Tech Fleece iconique. Chaleur légère et style urbain intemporel.</p>
+                <div class="product-price">169,99 €</div>
+                <button class="buy-btn">Ajouter au panier</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=600&h=600&fit=crop" alt="Nike Leggings">
+            </div>
+            <div class="product-info">
+                <h2 class="product-title">Nike Division Pro Leggings</h2>
+                <p class="product-tech">Dri-FIT ADV • Compression</p>
+                <p class="product-description">Legging de compression avec support musculaire. Idéal pour la récupération et l'entraînement.</p>
+                <div class="product-price">89,99 €</div>
+                <button class="buy-btn">Ajouter au panier</button>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="section-title" id="accessoires">🎒 Accessoires</h2>
+    <div class="products">
+        <div class="product-card">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=600&h=600&fit=crop" alt="Nike Cap">
+            </div>
+            <div class="product-info">
+                <h2 class="product-title">Nike Division Cap Pro</h2>
+                <p class="product-tech">AeroBill • Noir Premium</p>
+                <p class="product-description">Casquette technique avec bandeau anti-transpiration. Design minimaliste et épuré.</p>
+                <div class="product-price">39,99 €</div>
+                <button class="buy-btn">Ajouter au panier</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1462927114214-6956d2fddd4e?w=600&h=600&fit=crop" alt="Nike Gloves">
+            </div>
+            <div class="product-info">
+                <h2 class="product-title">Nike Therma-FIT Gloves</h2>
+                <p class="product-tech">Therma-FIT • Noir & Vert</p>
+                <p class="product-description">Gants running avec grip tactile et isolation thermique. Détails réfléchissants pour visibilité nocturne.</p>
+                <div class="product-price">49,99 €</div>
+                <button class="buy-btn">Ajouter au panier</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&h=600&fit=crop" alt="Nike Backpack">
+            </div>
+            <div class="product-info">
+                <h2 class="product-title">Nike Division Backpack 25L</h2>
+                <p class="product-tech">Waterproof • Noir Premium</p>
+                <p class="product-description">Sac à dos imperméable 25L avec compartiment laptop. Parfait pour l'entraînement et le quotidien.</p>
+                <div class="product-price">99,99 €</div>
+                <button class="buy-btn">Ajouter au panier</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <div class="badge new">Nouveau</div>
+                <img src="https://images.unsplash.com/photo-1543508282-6319a3e2621f?w=600&h=600&fit=crop" alt="Nike Socks">
+            </div>
+            <div class="product-info">
+                <h2 class="product-title">Nike Elite Crew Socks Pack 3</h2>
+                <p class="product-tech">Dri-FIT • Noir • Lot de 3</p>
+                <p class="product-description">Chaussettes hautes techniques avec support de voûte plantaire. Confort toute la journée.</p>
+                <div class="product-price">29,99 €</div>
+                <button class="buy-btn">Ajouter au panier</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 R2 Shop - Collection Nike Division Therma-FIT ADV</p>
+        <p>Vêtements techniques premium pour running et lifestyle urbain</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.buy-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const productName = this.closest('.product-card').querySelector('.product-title').textContent;
+                const price = this.closest('.product-card').querySelector('.product-price').textContent.split('€')[0].trim();
+                alert('✅ ' + productName + ' ajouté au panier !\nPrix: ' + price + '€');
+            });
+        });
+
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
